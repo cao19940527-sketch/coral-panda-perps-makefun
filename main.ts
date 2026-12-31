@@ -15,6 +15,7 @@ if (!existsSync(SOURCE)) {
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
   copyFileSync(SOURCE, join(OUTPUT_DIR, 'PREDICTED.json'));
+  console.log('PREDICTED.json copied to /output/PREDICTED.json');
 } catch (err) {
   console.error(`PREDICTED.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
   process.exit(1);
